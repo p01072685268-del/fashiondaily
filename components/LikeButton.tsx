@@ -35,7 +35,7 @@ export default function LikeButton({ postId, initial }: { postId: number; initia
 
   return (
     <button className={`like ${liked ? "on" : ""}`} onClick={toggle} aria-pressed={liked}>
-      {liked ? "❤️" : "🤍"} 좋아요 {count}
+      <span style={{ color: "var(--accent)" }}>{liked ? "♥" : "♡"}</span> 좋아요 {count}
     </button>
   );
 }

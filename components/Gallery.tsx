@@ -7,15 +7,17 @@ export default function Gallery({ posts }: { posts: Post[] }) {
     <div className="gallery">
       {posts.map((p) => (
         <Link key={p.id} href={`/p/${p.id}`} className="gcard">
-          {p.image_url ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={p.image_url} alt={p.title} loading="lazy" />
-          ) : (
-            <div className="noimg">📸</div>
-          )}
+          <div className="ph">
+            {p.image_url ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={p.image_url} alt={p.title} loading="lazy" />
+            ) : (
+              <div className="noimg">📸</div>
+            )}
+          </div>
           <div className="gmeta">
             <strong>{p.title}</strong>
-            <span>{p.author_name} · ❤️ {p.like_count} · 💬 {p.comment_count}</span>
+            <span>{p.author_name} · ♥ {p.like_count} · 댓글 {p.comment_count}</span>
           </div>
         </Link>
       ))}

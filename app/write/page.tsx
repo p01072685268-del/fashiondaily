@@ -65,7 +65,7 @@ function WriteForm() {
   }
 
   return (
-    <section className="card">
+    <section className="card" style={{ maxWidth: 760, margin: "0 auto" }}>
       <h1>글쓰기</h1>
       <form onSubmit={submit} className="form">
         <label>게시판

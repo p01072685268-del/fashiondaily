@@ -36,13 +36,13 @@ export default async function BoardPage({
   const pages = Math.max(1, Math.ceil((count ?? 0) / PER));
 
   return (
-    <section className="card">
-      <div className="card-h">
+    <section>
+      <div className="board-head">
         <div>
-          <h1>{board.emoji} {board.name}</h1>
+          <h1><span className="emoji" aria-hidden>{board.emoji}</span>{board.name}</h1>
           <p className="desc">{board.description}</p>
         </div>
-        {!board.admin_only && <Link href={`/write?board=${slug}`} className="btn">글쓰기</Link>}
+        {!board.admin_only && <Link href={`/write?board=${slug}`} className="btn accent">글쓰기</Link>}
       </div>
       {board.kind === "gallery" ? <Gallery posts={posts} /> : <PostList posts={posts} />}
       {pages > 1 && (

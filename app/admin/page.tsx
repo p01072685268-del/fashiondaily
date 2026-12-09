@@ -63,9 +63,9 @@ export default function AdminPage() {
     <section>
       <h1>관리자 대시보드</h1>
       <h2>회원</h2>
-      <div className="board-tiles">{box("전체 회원", s.members)}{box("오늘 가입", s.today)}{box("최근 7일 가입", s.week)}</div>
+      <div className="admin-tiles">{box("전체 회원", s.members)}{box("오늘 가입", s.today)}{box("최근 7일 가입", s.week)}</div>
       <h2>활동</h2>
-      <div className="board-tiles">{box("전체 글", s.posts)}{box("오늘 올라온 글", s.postsToday)}{box("전체 댓글", s.comments)}</div>
+      <div className="admin-tiles">{box("전체 글", s.posts)}{box("오늘 올라온 글", s.postsToday)}{box("전체 댓글", s.comments)}</div>
       <h2>게시판별 글 수</h2>
       <ul className="plist">{s.byBoard.map((b) => <li key={b.name}>{b.emoji} {b.name} · <b>{b.count}</b></li>)}</ul>
       <h2>최근 가입자</h2>
