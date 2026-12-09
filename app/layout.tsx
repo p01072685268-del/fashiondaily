@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import "./globals.css";
 import AuthButton from "@/components/AuthButton";
+import BoardNav from "@/components/BoardNav";
 import { getBoards } from "@/lib/boards";
 import { Analytics } from "@vercel/analytics/next";
 
@@ -18,28 +19,47 @@ export const metadata: Metadata = {
   openGraph: { siteName: "패션데일리", locale: "ko_KR", type: "website", url: SITE },
   twitter: { card: "summary_large_image" },
 };
-export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#111111" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#f8f5ef" };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const boards = await getBoards();
+  const today = new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", month: "long", day: "numeric", weekday: "long" }).format(new Date());
   return (
     <html lang="ko">
+      <head>
+        <link rel="preconnect" href="https://cdn.jsdelivr.net" crossOrigin="" />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&display=swap" />
+      </head>
       <body>
+        <a href="#main" className="skip">본문으로 건너뛰기</a>
         <header className="top">
           <div className="wrap row">
-            <Link href="/" className="logo">패션<b>데일리</b></Link>
+            <Link href="/" className="logo" aria-label="패션데일리 홈">
+              <span className="mark">fashion<i>daily</i></span>
+              <span className="ko">패션데일리</span>
+            </Link>
+            <span className="today">{today}</span>
             <AuthButton />
           </div>
-          <nav className="wrap boards">
-            {boards.map((b) => (
-              <Link key={b.slug} href={`/b/${b.slug}`}>{b.emoji} {b.name}</Link>
-            ))}
-          </nav>
+          <BoardNav boards={boards.map(({ slug, name, emoji }) => ({ slug, name, emoji }))} />
         </header>
-        <main className="wrap">{children}</main>
-        <footer className="wrap foot">
-          <p>패션데일리 · 매일 패션 소식을 나누는 커뮤니티</p>
-          <p>브리핑의 기사 내용은 요약이며, 저작권은 각 원문 매체에 있습니다.</p>
+        <main id="main" className="wrap">{children}</main>
+        <footer className="foot">
+          <div className="wrap">
+            <div>
+              <p className="big-mark">fashion<i>daily</i></p>
+              <p>패션데일리 · 매일 패션 소식을 나누는 커뮤니티</p>
+              <p>브리핑의 기사 내용은 요약이며, 저작권은 각 원문 매체에 있습니다.</p>
+            </div>
+            <nav aria-label="게시판 바로가기">
+              {boards.map((b) => (
+                <Link key={b.slug} href={`/b/${b.slug}`}>{b.name}</Link>
+              ))}
+            </nav>
+          </div>
         </footer>
         <Analytics />
       </body>
