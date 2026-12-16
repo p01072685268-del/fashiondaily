@@ -5,9 +5,26 @@ import AuthButton from "@/components/AuthButton";
 import BoardNav from "@/components/BoardNav";
 import { getBoards } from "@/lib/boards";
 import { Analytics } from "@vercel/analytics/next";
+import { headers } from "next/headers";
 
-import { SITE } from "@/lib/site";
-export const metadata: Metadata = {
+import { SITE, SHOP_SITE } from "@/lib/site";
+
+// middleware.ts 가 shop. 하위도메인 요청에 x-site: shop 을 붙인다.
+const isShopRequest = async () => (await headers()).get("x-site") === "shop";
+
+const SHOP_METADATA: Metadata = {
+  metadataBase: new URL(SHOP_SITE),
+  robots: { index: true, follow: true },
+  title: { default: "브랜드 스토어 | 패션 브랜드 공식 상품 정보", template: "%s | 브랜드 스토어" },
+  description: "국내 패션 브랜드 공식 상품의 소재, 사이즈, 색상, 가격 정보. 구매는 각 브랜드 공식 온라인스토어에서.",
+  openGraph: { siteName: "브랜드 스토어", locale: "ko_KR", type: "website", url: SHOP_SITE },
+};
+
+export async function generateMetadata(): Promise<Metadata> {
+  return (await isShopRequest()) ? SHOP_METADATA : SITE_METADATA;
+}
+
+const SITE_METADATA: Metadata = {
   metadataBase: new URL(SITE),
   alternates: { canonical: "/" },
   keywords: ["패션", "패션 뉴스", "패션 브리핑", "패밀리세일", "세일 정보", "콜라보", "신발 발매", "데일리룩", "코디", "패션 커뮤니티", "무신사", "브랜드 소식"],
@@ -22,6 +39,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#f8f5ef" };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  if (await isShopRequest()) return <ShopLayout>{children}</ShopLayout>;
   const boards = await getBoards();
   const today = new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", month: "long", day: "numeric", weekday: "long" }).format(new Date());
   return (
@@ -59,6 +77,41 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 <Link key={b.slug} href={`/b/${b.slug}`}>{b.name}</Link>
               ))}
             </nav>
+          </div>
+        </footer>
+        <Analytics />
+      </body>
+    </html>
+  );
+}
+
+function ShopLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="ko">
+      <head>
+        <link rel="preconnect" href="https://cdn.jsdelivr.net" crossOrigin="" />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&display=swap" />
+      </head>
+      <body>
+        <a href="#main" className="skip">본문으로 건너뛰기</a>
+        <header className="top">
+          <div className="wrap row">
+            <Link href="/" className="logo" aria-label="브랜드 스토어 홈">
+              <span className="mark">brand<i>store</i></span>
+              <span className="ko">브랜드 공식 상품 정보</span>
+            </Link>
+          </div>
+        </header>
+        <main id="main" className="wrap shop-main">{children}</main>
+        <footer className="foot">
+          <div className="wrap">
+            <div>
+              <p className="big-mark">brand<i>store</i></p>
+              <p>각 브랜드 공식 상품 정보를 모은 곳이에요. 구매·결제·배송은 브랜드 공식 온라인스토어에서 진행돼요.</p>
+            </div>
           </div>
         </footer>
         <Analytics />
