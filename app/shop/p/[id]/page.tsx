@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { getBrand, getProduct, productJsonLd, won } from "@/lib/shop";
+import { getBrand, getProduct, hubLink, productJsonLd, won } from "@/lib/shop";
 import { SHOP_SITE as SITE } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
@@ -49,7 +49,7 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
           <dl className="pd-facts">
             {facts.map(([k, v]) => (<div key={k}><dt>{k}</dt><dd>{v}</dd></div>))}
           </dl>
-          <a href={p.u} className="btn big accent" rel="noopener" target="_blank">
+          <a href={hubLink(p)} className="btn big accent" rel="noopener" target="_blank">
             {b?.ko ?? "브랜드"} 공식몰에서 구매하기 <span className="arr" aria-hidden>→</span>
           </a>
           <p className="meta">결제와 배송은 {b?.ko ?? "브랜드"} 공식 온라인스토어에서 진행돼요. 가격과 재고는 공식몰 기준이에요.</p>

@@ -69,3 +69,13 @@ export function productJsonLd(p: Product, site: string) {
     },
   };
 }
+
+/** 허브에서 자사몰로 넘어간 방문을 각 자사몰 GA4에서 구분하기 위한 링크. AI가 읽는 구조화 정보(JSON-LD, 카탈로그)에는 쓰지 않음. */
+export function hubLink(p: Product): string {
+  const u = new URL(p.u);
+  u.searchParams.set("utm_source", "fashiondaily_hub");
+  u.searchParams.set("utm_medium", "referral");
+  u.searchParams.set("utm_campaign", p.b);
+  u.searchParams.set("utm_content", p.id);
+  return u.toString();
+}
