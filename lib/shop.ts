@@ -30,7 +30,7 @@ export const BRANDS: { slug: string; name: string; ko: string; mall: string }[] 
   { slug: "diadora", name: "DIADORA", ko: "디아도라", mall: "https://hilightbrands2.cafe24.com" },
   { slug: "kirsh", name: "KIRSH", ko: "키르시", mall: "https://kirsh.cafe24.com" },
   { slug: "fruit-of-the-loom", name: "FRUIT OF THE LOOM", ko: "프룻오브더룸", mall: "https://fotl1851.cafe24.com" },
-  { slug: "everau", name: "EVERAU", ko: "에버유", mall: "https://everau.cafe24.com" },
+  { slug: "everau", name: "EVERAU", ko: "에버에이유", mall: "https://everau.cafe24.com" },
   { slug: "true", name: "TRUE", ko: "트루", mall: "https://true01.cafe24.com" },
 ];
 
