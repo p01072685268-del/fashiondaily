@@ -19,6 +19,7 @@ export type Product = {
   u: string; // 자사몰 상품 페이지
   sku: string;
   stk: boolean;
+  k: string[]; // AI 검색 키워드 (상품명·카테고리·브랜드·시즌 등 상품 정보에서만 뽑음)
 };
 
 export const BRANDS: { slug: string; name: string; ko: string; mall: string }[] = [
@@ -58,6 +59,7 @@ export function productJsonLd(p: Product, site: string) {
     material: p.m || undefined,
     size: p.s || undefined,
     category: p.cat || undefined,
+    keywords: p.k.length ? p.k.join(", ") : undefined,
     audience: { "@type": "PeopleAudience", suggestedGender: gender },
     offers: {
       "@type": "Offer",

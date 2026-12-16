@@ -294,3 +294,8 @@ legend { font-size: 14px; font-weight: 600; padding: 0 4px; }
 .pd-facts dd { margin: 0; }
 @media (max-width: 760px) { .pd-grid { grid-template-columns: 1fr; } .pd-info { position: static; } }
 .shop-main { padding-top: 32px; }
+
+.pd-kw { margin: 20px 0 4px; }
+.pd-kw h2 { font-size: 13px; color: var(--sub); font-weight: 600; margin: 0 0 8px; }
+.pd-kw ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.pd-kw li { font-size: 13px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; }

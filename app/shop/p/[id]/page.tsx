@@ -12,6 +12,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   return {
     title: p.n,
     description: p.d,
+    keywords: p.k,
     alternates: { canonical: `${SITE}/p/${p.id}` },
     openGraph: { title: p.n, description: p.d, url: `${SITE}/p/${p.id}`, images: p.img.slice(0, 1) },
   };
@@ -49,6 +50,12 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
           <dl className="pd-facts">
             {facts.map(([k, v]) => (<div key={k}><dt>{k}</dt><dd>{v}</dd></div>))}
           </dl>
+          {p.k.length ? (
+            <div className="pd-kw">
+              <h2>이런 검색에 맞아요</h2>
+              <ul>{p.k.map((k) => <li key={k}>{k}</li>)}</ul>
+            </div>
+          ) : null}
           <a href={hubLink(p)} className="btn big accent" rel="noopener" target="_blank">
             {b?.ko ?? "브랜드"} 공식몰에서 구매하기 <span className="arr" aria-hidden>→</span>
           </a>
