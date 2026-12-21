@@ -26,8 +26,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
 const SITE_METADATA: Metadata = {
   metadataBase: new URL(SITE),
-  alternates: { canonical: "/" },
-  keywords: ["패션", "패션 뉴스", "패션 브리핑", "패밀리세일", "세일 정보", "콜라보", "신발 발매", "데일리룩", "코디", "패션 커뮤니티", "무신사", "브랜드 소식"],
+  alternates: { canonical: "/", types: { "application/rss+xml": `${SITE}/rss.xml` } },
+  keywords: ["패션", "패션 뉴스", "패션 브리핑", "패밀리세일", "세일 정보", "콜라보", "신발 발매", "데일리룩", "코디", "패션 커뮤니티", "무신사", "브랜드 소식", "패션 정보", "옷 추천", "오늘의 코디", "할인 정보", "브랜드 세일", "패션 트렌드"],
   robots: { index: true, follow: true },
   // 네이버·구글 소유 확인 코드는 받으면 여기에 넣기
   verification: { google: undefined, other: { "naver-site-verification": "d82acf0023658d33b92d318fd65164824f461afa" } },

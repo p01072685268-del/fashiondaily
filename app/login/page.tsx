@@ -9,6 +9,9 @@ const KAKAO_ON = false;
 function LoginForm() {
   const params = useSearchParams();
   const router = useRouter();
+  // 글에서 넘어온 경우 가입·로그인 뒤 그 글로 돌려보낸다 (내부 경로만 허용)
+  const nextRaw = params.get("next") ?? "";
+  const next = /^\/(?![\/\\])/.test(nextRaw) ? nextRaw : "";
   const [mode, setMode] = useState<"login" | "signup">(params.get("mode") === "signup" ? "signup" : "login");
   const [email, setEmail] = useState("");
   const [pw, setPw] = useState("");
@@ -29,18 +32,18 @@ function LoginForm() {
       if (taken) { setBusy(false); return setErr("이미 쓰고 있는 닉네임이에요."); }
       const { data, error } = await sb.auth.signUp({
         email, password: pw,
-        options: { data: { nickname: nick.trim() }, emailRedirectTo: window.location.origin },
+        options: { data: { nickname: nick.trim() }, emailRedirectTo: window.location.origin + next },
       });
       setBusy(false);
       if (error) return setErr(error.message.includes("registered") ? "이미 가입된 이메일이에요." : "가입하지 못했어요. 입력한 내용을 확인해 주세요.");
       if (!data.session) return setMsg("가입 확인 메일을 보냈어요. 메일의 링크를 누르면 가입이 끝나요!");
-      router.push("/b/notice");
+      router.push(next || "/b/notice");
     } else {
       setBusy(true);
       const { error } = await sb.auth.signInWithPassword({ email, password: pw });
       setBusy(false);
       if (error) return setErr("이메일 또는 비밀번호가 맞지 않아요.");
-      router.push("/");
+      router.push(next || "/");
     }
   }
 

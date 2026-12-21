@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { supabaseServer } from "@/lib/supabase";
 import type { Board, Post } from "@/lib/types";
+import { boardKeywords } from "@/lib/seo";
 import PostList from "@/components/PostList";
 import Gallery from "@/components/Gallery";
 
@@ -16,7 +17,7 @@ async function getBoard(slug: string) {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const b = await getBoard((await params).slug);
-  return b ? { title: b.name, description: `${b.description} | 패션데일리`, alternates: { canonical: `/b/${b.slug}` }, openGraph: { title: `${b.name} | 패션데일리`, description: b.description, url: `/b/${b.slug}` } } : {};
+  return b ? { title: b.name, keywords: boardKeywords(b), description: `${b.description} | 패션데일리`, alternates: { canonical: `/b/${b.slug}` }, openGraph: { title: `${b.name} | 패션데일리`, description: b.description, url: `/b/${b.slug}` } } : {};
 }
 
 export default async function BoardPage({
