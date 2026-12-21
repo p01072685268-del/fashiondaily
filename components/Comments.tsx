@@ -66,7 +66,7 @@ export default function Comments({ postId }: { postId: number }) {
           {err && <p className="err">{err}</p>}
         </form>
       ) : (
-        <p className="login-hint"><Link href="/login">로그인</Link>하고 댓글을 남겨 보세요.</p>
+        <p className="login-hint"><Link href={`/login?mode=signup&next=/p/${postId}`}>무료 가입</Link> 또는 <Link href={`/login?next=/p/${postId}`}>로그인</Link>하고 댓글을 남겨 보세요.</p>
       )}
     </section>
   );

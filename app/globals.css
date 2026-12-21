@@ -299,3 +299,14 @@ legend { font-size: 14px; font-weight: 600; padding: 0 4px; }
 .pd-kw h2 { font-size: 13px; color: var(--sub); font-weight: 600; margin: 0 0 8px; }
 .pd-kw ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
 .pd-kw li { font-size: 13px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; }
+
+/* 글 하단 관련 키워드 */
+.kw { list-style: none; padding: 0; margin: 32px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.kw li { font-size: 13px; color: var(--sub); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; }
+
+/* 비회원 가입 유도 배너 */
+.join-cta { margin: 8px 0 40px; padding: 28px 24px; border: 1px solid var(--line); border-radius: var(--r-m); background: var(--card); text-align: center; }
+.join-cta .join-kicker { color: var(--accent); font-weight: 700; font-size: 14px; margin: 0 0 6px; }
+.join-cta h2 { font-size: clamp(20px, 2.4vw, 26px); letter-spacing: -0.03em; margin: 0 0 14px; }
+.join-cta ul { list-style: none; padding: 0; margin: 0 auto 20px; display: inline-flex; flex-direction: column; gap: 6px; text-align: left; font-size: 15px; }
+.join-cta .join-btns { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
