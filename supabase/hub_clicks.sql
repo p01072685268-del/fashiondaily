@@ -17,10 +17,10 @@ $$;
 revoke all on function public.log_hub_click(text, text) from public;
 grant execute on function public.log_hub_click(text, text) to anon, authenticated;
 
--- 집계만 공개 (브랜드 × 주(월요일 시작, 한국시간) 클릭 수)
+-- 집계만 공개 (브랜드 × 날짜(한국시간) 클릭 수)
 create or replace function public.hub_click_stats()
-returns table (brand text, week date, clicks bigint) language sql stable security definer set search_path = public as $$
-  select brand, date_trunc('week', created_at at time zone 'Asia/Seoul')::date as week, count(*)
+returns table (brand text, day date, clicks bigint) language sql stable security definer set search_path = public as $$
+  select brand, (created_at at time zone 'Asia/Seoul')::date as day, count(*)
   from hub_clicks group by 1, 2 order by 2, 1;
 $$;
 revoke all on function public.hub_click_stats() from public;
